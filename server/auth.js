@@ -119,15 +119,15 @@ export function registerUser({ username, email, password, displayName }) {
     return { error: 'An account with that username or email already exists' };
   }
   const { hash, salt } = hashPassword(pass);
-  const isFirstUser = (get('SELECT COUNT(*) AS c FROM users')?.c || 0) === 0;
-  const role = isFirstUser ? 'admin' : 'user';
+  // Public registration always creates a normal user. Administrators are provisioned
+  // only through ADMIN_USERNAME / ADMIN_PASSWORD configured by the operator.
   const now = new Date().toISOString();
   const result = run(
     'INSERT INTO users (username, email, display_name, password_hash, password_salt, role, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-    [uname, mail, String(displayName || uname).trim().slice(0, 60) || uname, hash, salt, role, now],
+    [uname, mail, String(displayName || uname).trim().slice(0, 60) || uname, hash, salt, 'user', now],
   );
   const row = get('SELECT * FROM users WHERE id = ?', [result.lastInsertRowid]);
-  return { user: publicUser(row), isFirstUser, role };
+  return { user: publicUser(row) };
 }
 
 export function loginUser({ identifier, password }) {
