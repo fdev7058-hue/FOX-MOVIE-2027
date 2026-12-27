@@ -1690,3 +1690,16 @@ ul { margin: 0; padding: 0; list-style: none; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- FOX MOVIE: artwork palette overrides & extra interactive states ---------- */
+.art { background: linear-gradient(160deg, var(--art-bg1, #190509) 0%, var(--art-bg2, #4a0810) 100%); }
+.art__glow { background: radial-gradient(55% 60% at 14% 88%, var(--art-bg3, #8a1220), transparent 70%); }
+.art--motif-sun .art__shape--two { background: linear-gradient(180deg, rgba(0, 0, 0, 0.75), var(--art-bg1, #190509)); }
+.btn--ghost.is-active { border-color: rgba(255, 30, 45, 0.65); background: rgba(255, 30, 45, 0.16); color: #fff; }
+.progress-line { height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; margin-top: 8px; max-width: 380px; }
+.progress-line > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--red-3), var(--red)); box-shadow: 0 0 8px var(--red); }
+.episode__meta span { display: inline-flex; align-items: center; gap: 4px; }
+.trailer-overlay { position: fixed; inset: 0; z-index: 260; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(2, 2, 4, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: fadeIn 0.2s ease both; }
+.trailer-box { width: min(980px, 96vw); }
+.trailer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.trailer-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: #000; box-shadow: 0 26px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 30, 45, 0.16); display: block; }
